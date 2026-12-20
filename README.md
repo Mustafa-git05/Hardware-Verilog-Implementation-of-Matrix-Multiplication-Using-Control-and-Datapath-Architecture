@@ -5,9 +5,7 @@
   Verilog HDL | Quartus Prime 21.1 | Questa | Cyclone IV E
 </p>
 
-<p align="center">
-  COE 424L - American University of Sharjah, Spring 2026
-</p>
+
 
 ---
 
