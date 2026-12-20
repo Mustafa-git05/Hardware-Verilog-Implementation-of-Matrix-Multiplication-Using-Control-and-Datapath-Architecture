@@ -1,5 +1,4 @@
 module instruction_unit (clk,reset,start,IR_in,opp_code_flag, BASE_A, BASE_B, BASE_C);
-
 	 input clk, reset,start;
 	 //clk is the clock signal
 	 //reset is the rest signal, such that when reset = 1 the CU goes back to the inital state
