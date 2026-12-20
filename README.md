@@ -193,10 +193,3 @@ vsim -c matrix_mult_top_tb -do "run -all; quit -f"
 ```
 
 **To try other matrices**, edit the `initial` block in `pseudo_memory.v`. The second test case is already there, commented out.
-
-## Limitations
-
-- Results keep the lower 16 bits of each sum, so elements above 65,535 wrap around.
-- Numbers are unsigned.
-- The size is fixed at 4×4, and matrix multiplication is the only operation.
-- `done` is the only output, so nothing outside the chip can read matrix C. Quartus therefore removes the memory and the multiplier during synthesis. Running it on a board would need a port to read the results.
