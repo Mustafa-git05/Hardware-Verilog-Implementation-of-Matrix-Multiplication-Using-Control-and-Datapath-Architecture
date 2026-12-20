@@ -93,7 +93,7 @@ module datapath_unit (clk, reset, base_ld, exec_en, baseA_in, baseB_in, baseC_in
 	 
     always @(posedge clk or posedge reset) 
 	 begin
-		if (reset) begin //reset is active high, clear every datapath register so they are built as flip-flops and nothing gets written to memory
+		if (reset) begin
 			we        <= 1'b0;
 			exec_done <= 1'b0;
 			sum       <= 32'h0;
