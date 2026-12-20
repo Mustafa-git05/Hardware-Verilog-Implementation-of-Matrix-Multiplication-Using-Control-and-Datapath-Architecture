@@ -8,7 +8,6 @@
 
 
 ---
-
 ## What it does
 
 The design reads two 4×4 matrices of 16-bit numbers from memory, multiplies them, and writes the result back to the same memory. One 24-bit instruction tells it where the matrices are. Raise `start`, wait for `done`, and matrix C is ready.
