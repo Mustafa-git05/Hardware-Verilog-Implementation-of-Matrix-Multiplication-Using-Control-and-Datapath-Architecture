@@ -93,6 +93,16 @@ module datapath_unit (clk, reset, base_ld, exec_en, baseA_in, baseB_in, baseC_in
 	 
     always @(posedge clk or posedge reset) 
 	 begin
+		if (reset) begin //reset is active high, clear every datapath register so they are built as flip-flops and nothing gets written to memory
+			we        <= 1'b0;
+			exec_done <= 1'b0;
+			sum       <= 32'h0;
+			i <= 2'b0; j <= 2'b0; k <= 2'b0;
+			BASE_A <= 6'b0; BASE_B <= 6'b0; BASE_C <= 6'b0;
+			addrA  <= 6'b0; addrB  <= 6'b0; addrC  <= 6'b0;
+			wdataC <= 16'h0;
+		end
+		else begin
 		   we <= 1'b0; //write signal low unless we are in the write state
 
 		  case (state)//check the current state 
@@ -154,6 +164,7 @@ module datapath_unit (clk, reset, base_ld, exec_en, baseA_in, baseB_in, baseC_in
 					end
 					
 	endcase
+		end
 	end
 	 
 endmodule

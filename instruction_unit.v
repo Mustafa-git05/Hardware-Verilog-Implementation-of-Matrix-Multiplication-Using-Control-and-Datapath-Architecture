@@ -20,7 +20,8 @@ module instruction_unit (clk,reset,start,IR_in,opp_code_flag, BASE_A, BASE_B, BA
     end
 
     // Decode the instruction fields as per the project document 
-	 assign opp_code_flag = (IR[23:20] == 4'b0001); //this is a multipication opp code flag, if the oppcode==4'b0001, than we are multypling the matrix hence the flag=1
+	 //the flag is decoded from IR_in and not IR, since IR only gets the new instruction one clock cycle after start, so the CU would be checking the opp code of the previous instruction
+	 assign opp_code_flag = (IR_in[23:20] == 4'b0001); //this is a multipication opp code flag, if the oppcode==4'b0001, than we are multypling the matrix hence the flag=1
     assign BASE_A = IR[19:14];//base address of matrix A
     assign BASE_B = IR[13:8];//base address of matrix B
     assign BASE_C = IR[7:2];//base address of matrix C
