@@ -1,5 +1,4 @@
 module datapath_unit (clk, reset, base_ld, exec_en, baseA_in, baseB_in, baseC_in, rdataA, rdataB, addrA, addrB, addrC, wdataC, we, exec_done);
-
 	 input clk, reset, base_ld, exec_en;
 	 //clk is the clock
 	 //reset is the rest signal, such that when reset = 1 the CU goes back to the inital state
