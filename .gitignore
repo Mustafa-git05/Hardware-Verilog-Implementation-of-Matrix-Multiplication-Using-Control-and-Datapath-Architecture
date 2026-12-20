@@ -34,8 +34,8 @@ modelsim.ini
 *.vcd
 *.vstf
 
-# Project paper, kept local
-/Hardware_Verilog_Implementation_of_Matrix_Multiplication_Using_Control_and_Datapath_Architecture.pdf
+# PDFs stay local, the pictures used in the README are in docs/images
+*.pdf
 
 # Operating system files
 Thumbs.db

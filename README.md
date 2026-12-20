@@ -21,15 +21,19 @@ The design reads two 4×4 matrices of 16-bit numbers from memory, multiplies the
 
 ```mermaid
 flowchart LR
-    IN(["IR_in, start"]) --> IU["<b>Instruction unit</b><br/>stores and decodes<br/>the instruction"]
-    IU -- "opp_code_flag" --> CU["<b>Control unit</b><br/>4-state FSM"]
-    IU -- "BASE_A, BASE_B, BASE_C" --> DU["<b>Datapath unit</b><br/>6-state FSM, counters,<br/>multiply-accumulate"]
-    CU -- "base_ld, exec_en" --> DU
-    DU -- "exec_done" --> CU
-    DU -- "addrA, addrB, addrC,<br/>wdataC, we" --> MEM[("<b>Memory</b><br/>64 × 16 bits")]
-    MEM -- "rdataA, rdataB" --> DU
+    IN(["IR_in, start"]) --> IU["Instruction unit"]
+    IU -- "opcode flag" --> CU["Control unit"]
+    IU -- "base addresses" --> DU["Datapath unit"]
+    CU <-- "control, status" --> DU
+    DU <-- "addresses, data" --> MEM[("Memory<br/>64 × 16 bits")]
     CU --> OUT(["done"])
 ```
+
+The same design in the Quartus RTL Viewer, with every signal between the modules:
+
+<p align="center">
+  <img src="docs/images/rtl_view.png" width="900" alt="Quartus RTL view showing the instruction unit, control unit, datapath unit and memory, and the signals connecting them">
+</p>
 
 | File | Role |
 |---|---|
@@ -75,6 +79,12 @@ C[i][j] = BASE_C + 4i + j
 | 16–31 | Matrix B |
 | 32–47 | Matrix C (result) |
 | 48–63 | Unused |
+
+## How a multiplication runs
+
+<p align="center">
+  <img src="docs/images/flowchart.png" width="900" alt="Flowchart from loading the instruction, through the multiply and accumulate loop, to raising done">
+</p>
 
 ## State machines
 
